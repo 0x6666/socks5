@@ -202,7 +202,7 @@ func (c *Client) Negotiate(laddr net.Addr) error {
 		src = laddr.String()
 	}
 	var err error
-	c.TCPConn, err = DialTCP("tcp", src, c.Server)
+	c.TCPConn, err = DialTCP("tcp", src, c.Server, nil)
 	if err != nil {
 		return err
 	}

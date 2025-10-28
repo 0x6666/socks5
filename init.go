@@ -17,7 +17,7 @@ var Resolve func(network string, addr string) (net.Addr, error) = func(network s
 	return net.ResolveUDPAddr("udp", addr)
 }
 
-var DialTCP func(network string, laddr, raddr string) (net.Conn, error) = func(network string, laddr, raddr string) (net.Conn, error) {
+var DialTCP func(network string, laddr, raddr string, inC *net.TCPConn) (net.Conn, error) = func(network string, laddr, raddr string, inC *net.TCPConn) (net.Conn, error) {
 	var la, ra *net.TCPAddr
 	if laddr != "" {
 		var err error
